@@ -1,0 +1,22 @@
+name: Feature request
+description: Define a learner need or engineering improvement and how to verify it.
+body:
+  - type: textarea
+    id: goal
+    attributes:
+      label: Who is affected and what are they trying to do?
+      description: Describe the current limitation and the desired outcome.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance scenarios
+      description: Give a starting state, an action and a visible result. Include an edge case.
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope and open decisions
+      description: Identify the V1 requirement, exclusions and any data, account or scheduling implications.

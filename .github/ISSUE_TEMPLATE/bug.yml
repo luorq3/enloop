@@ -1,0 +1,25 @@
+name: Bug report
+description: Report a reproducible product or development workflow problem.
+body:
+  - type: markdown
+    attributes:
+      value: Use synthetic examples. Remove private links, account details, credentials and personal practice history.
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to reproduce
+      description: Include the starting state, the actions taken and how often the problem occurs.
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Expected and actual results
+      description: Include the relevant acceptance scenario or failed command.
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Include the revision, device, browser and time zone, or the runner and tool versions.
