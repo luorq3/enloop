@@ -22,7 +22,12 @@ The mobile navigation has three tabs, in this order.
 
 ## Calendar
 
-Open on today by default. Show a week at a time, with controls to change weeks,
+Open on today by default. At first use, save the device's time zone as the
+account time zone. Use it to determine today and scheduled weekdays on every
+device. Travel and changes to the device time zone leave the account setting
+unchanged.
+
+Show a week at a time, with controls to change weeks,
 select a date, and return to **Today**. Keep the selected date visually distinct
 from today when they differ.
 
@@ -44,15 +49,20 @@ selected day's summary and expose them to screen readers. For example,
 2 of 5 tasks and 8 of 20 tasks both fill 40% of the ring. Each task counts
 equally, regardless of duration.
 
-One tap records a completion timestamp for that task and date. A second tap
-undoes the check-in and updates the count and ring. A checked task confirms
-completion only. The planned 15 minutes in the example remain a target.
+One tap records a completion timestamp for that task and date. A learner who
+forgot to check in on Wednesday can select Wednesday on Thursday and check
+off the task. The completion counts toward Wednesday, with Thursday's actual
+check-in time. A second tap undoes the check-in and updates the count and ring.
+A checked task confirms completion only. The planned 15 minutes in the example
+remain a target.
 
 ## Plans
 
 Show each plan's schedule and status. Learners can create, edit, pause, and
-resume plans. Pausing stops upcoming tasks and preserves history. Resuming
-uses the saved schedule.
+resume plans. Changes apply to today's pending tasks and future dates.
+Past dates and tasks already completed today keep their original details.
+Pausing stops upcoming tasks and preserves history. Resuming uses the saved
+schedule.
 
 | Field | Behavior |
 | --- | --- |
@@ -107,19 +117,11 @@ plans, and check-ins. Include automated tests and deployment.
 | Open a Wednesday task and return | Wednesday stays selected. The task remains unchecked until the learner checks it off. |
 | Complete the last of five tasks, then undo | The ring changes from 80% to full with a check mark, then back to 80%. |
 | Pause a plan after a completed session | Upcoming tasks stop. The completed session stays visible in Calendar. |
+| Open Calendar on two devices whose local dates differ | Both select the same account date. A device time zone change leaves that date unchanged at the same instant. |
+| On Thursday, check off a missed Wednesday task | Wednesday's count and ring update. Thursday's count stays unchanged. The timestamp records Thursday's check-in. |
+| Change two 15-minute plans to 20 minutes after completing one today | The completed task stays at 15 minutes and counts once. The pending task and both plans' future sessions use 20 minutes. |
 | Open the same account on another device | Saved resources, schedules, and completion history agree after synchronization. |
 | Sign in with a different account | The first account's resources, plans, and check-ins are inaccessible. |
-
-## Decisions to confirm before implementation
-
-The prototype uses the following defaults. They remain open for review.
-
-- **Day boundaries.** Use the device's local date. Decide which time zone
-  governs scheduling when a learner travels or uses devices in different zones.
-- **Late check-ins.** Allow a learner to check off a past task on its scheduled
-  date and record the actual time of the check-in.
-- **Same-day edits.** Apply schedule changes to pending tasks today and to
-  future tasks. Preserve today's completed task with its original details.
 
 ## Outside V1
 
@@ -134,7 +136,8 @@ Use the creator's own learning routine for seven days. Check whether the learner
 can start without searching for materials, return and finish in one tap, and
 review the same history on another device.
 
-At the end of the week, count completed tasks and distinct practice days.
+At the end of the week, count completed tasks and distinct scheduled dates
+with a completion. A late check-in counts toward the original scheduled date.
 Review unchecked tasks with the learner. Distinguish skipped practice from
 practice followed by a forgotten check-in before deciding whether to adjust
 the plan or improve the return flow.

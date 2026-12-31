@@ -170,6 +170,30 @@ def check_repository(files: set[Path]) -> list[str]:
     return issues
 
 
+def check_application() -> None:
+    commands = [
+        ["npm", "ci", "--prefer-offline", "--no-audit", "--no-fund"],
+        ["npm", "run", "typecheck"],
+        ["npm", "run", "lint"],
+        ["npm", "test"],
+        ["npm", "run", "build"],
+        [
+            "npm",
+            "exec",
+            "--no",
+            "--",
+            "playwright",
+            "install",
+            "chromium",
+            "--only-shell",
+        ],
+        ["npm", "run", "test:e2e"],
+    ]
+    env = dict(os.environ, NEXT_TELEMETRY_DISABLED="1")
+    for command in commands:
+        subprocess.run(command, check=True, env=env, timeout=300)
+
+
 def main() -> int:
     os.chdir(ROOT)
     tests = unittest.defaultTestLoader.discover("scripts", pattern="test_*.py")
@@ -196,9 +220,8 @@ def main() -> int:
     )
     if issues:
         return 1
-    print(
-        "Repository checks passed (documentation, skills, text hygiene, actionlint, Ruff)."
-    )
+    check_application()
+    print("Repository and application checks passed.")
     return 0
 
 

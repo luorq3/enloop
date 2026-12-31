@@ -6,11 +6,37 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
-from check import check_repository, list_files
+from check import check_application, check_repository, list_files
 
 SKILL = Path(".agents/skills/review/SKILL.md")
 GUIDE = Path("AGENTS.md")
 ROUTE = f"| Review | [review]({SKILL}) | Findings |\n"
+
+
+class ApplicationChecks(unittest.TestCase):
+    @patch("check.subprocess.run")
+    def test_build_precedes_browser_tests(self, run):
+        check_application()
+        commands = [call.args[0] for call in run.call_args_list]
+        self.assertEqual(commands[0][:2], ["npm", "ci"])
+        self.assertLess(
+            commands.index(["npm", "run", "build"]),
+            commands.index(["npm", "run", "test:e2e"]),
+        )
+        self.assertTrue(all(call.kwargs["check"] for call in run.call_args_list))
+
+    @patch("check.subprocess.run")
+    def test_missing_npm_or_failed_install_stops_checks(self, run):
+        for error in (
+            FileNotFoundError("npm"),
+            subprocess.CalledProcessError(1, "npm"),
+        ):
+            with self.subTest(error=error):
+                run.reset_mock()
+                run.side_effect = error
+                with self.assertRaises(type(error)):
+                    check_application()
+                run.assert_called_once()
 
 
 class RepositoryChecks(unittest.TestCase):

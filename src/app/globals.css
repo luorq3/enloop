@@ -1,0 +1,48 @@
+@import "tailwindcss";
+
+:root {
+  --leaf: #11634e;
+  --muted: #586d66;
+  color: #153c33;
+  background: #f2f7f1;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+main { min-height: 100svh; display: grid; place-items: center; padding: 24px 16px; }
+.panel {
+  width: min(100%, 420px);
+  border-radius: 30px;
+  background: white;
+  box-shadow: 0 15px 48px #143e3012, 0 0 0 1px #153c330d;
+  overflow: hidden;
+}
+header { position: relative; isolation: isolate; background: #dcf2e4; aspect-ratio: 420 / 225; padding: 7%; }
+.landscape { width: 100%; position: absolute; inset: 0; z-index: -1; }
+.brand { display: flex; align-items: center; gap: 6px; font-size: 21px; font-weight: 750; letter-spacing: -1px; }
+.brand svg { color: var(--leaf); width: 34px; height: 34px; stroke-width: 3; }
+header p { font-weight: 700; font-size: clamp(21px, 6.7vw, 30px); line-height: 1.1; letter-spacing: -.045em; margin-top: 5%; }
+.content { padding: 7% 8% 6%; }
+h1 { font-size: 25px; font-weight: 700; letter-spacing: -.8px; line-height: 1.2; }
+.content p { font-size: 14px; color: var(--muted); margin-top: 6px; }
+form, dl { display: grid; gap: 18px; margin-top: 24px; }
+label, dt { font-size: 14px; font-weight: 600; }
+.field, dt, .primary { display: flex; align-items: center; gap: 10px; }
+.field { margin-top: 6px; padding-left: 14px; border: 1px solid #cddbd5; color: var(--muted); border-radius: 13px; }
+.field:focus-within { border-color: var(--leaf); box-shadow: 0 0 0 3px #ddf2e4; }
+.content svg { width: 18px; height: 18px; flex: none; }
+input { min-width: 0; flex: 1; height: 48px; color: #153c33; font-weight: 400; font-size: 16px; outline: none; }
+input::placeholder { color: #74857e; }
+button { cursor: pointer; min-height: 44px; font-weight: 600; color: var(--leaf); }
+button:disabled { opacity: .65; cursor: wait; }
+.field button { display: grid; place-items: center; width: 44px; color: var(--muted); }
+.primary { margin-top: 4px; width: 100%; justify-content: center; background: var(--leaf); color: white; min-height: 50px; border-radius: 14px; }
+.primary:hover { background: #0d503f; }
+.content .switch { margin-top: 12px; text-align: center; }
+.content [role=alert] { color: #a02c20; }
+dt { color: var(--muted); }
+dd { margin: -14px 0 0 28px; overflow-wrap: anywhere; }
+dl { margin-bottom: 25px; }
+@media (max-width: 480px) {
+  main { padding: 0; align-items: start; background: white; }
+  .panel { border-radius: 0; box-shadow: none; width: 100%; }
+  header { border-radius: 0 0 28px 28px; overflow: hidden; }
+}
